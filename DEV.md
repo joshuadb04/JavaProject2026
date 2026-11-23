@@ -66,6 +66,8 @@ NOTE: Member 4 can refer to the modules (Jarkko's) and own assignments for:
 - [3.3_2DGraphics_And_Events](https://github.com/jacquesbergelius/PP-CourseMaterial/blob/master/3.3_2DGraphics_And_Events.md)
 - and any other assignments that may be relevant for the GUI and visualization development.
 
+**The repository already contains Maven dependencies and the simulator_view.fxml file for SceneBuilder.** 
+
 Focus on:
 - Create the JavaFX graphical interface.
 - Use **SceneBuilder** to design the interface, so it is easy to make changes later.
