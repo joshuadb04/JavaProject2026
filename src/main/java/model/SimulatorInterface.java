@@ -1,4 +1,6 @@
 package model;
 
-public interface SimulatorInterface {
+public interface SimulatorInterface{
+
+
 }
