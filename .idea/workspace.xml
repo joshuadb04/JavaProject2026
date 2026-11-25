@@ -4,6 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
+    <list default="true" id="b4ca5358-77a6-4989-8706-1907ac9e9ec4" name="Changes" comment="added branch for joshua">
+      <change afterPath="$PROJECT_DIR$/src/main/java/controller/Controller.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controller/IControllerMtoV.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controller/IControllerVtoM.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controller/DeleteMe.java" beforeDir="false" />
     <list default="true" id="b4ca5358-77a6-4989-8706-1907ac9e9ec4" name="Changes" comment="Added dev guidance and edited readme">
       <change afterPath="$PROJECT_DIR$/src/main/java/model/Event.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/src/main/java/model/EventList.java" afterDir="false" />
@@ -16,7 +22,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="12" />
+    <option name="cachedIndexableFilesCount" value="15" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -128,6 +134,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "joshua",
     "git-widget-placeholder": "amber-time-events",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
@@ -140,6 +147,7 @@
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "terminal",
     "to.speed.mode.migration.done": "true"
   }
 }]]></component>
@@ -190,7 +198,12 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Added README.md" />
     <MESSAGE value="Added dev guidance and edited readme" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added dev guidance and edited readme" />
+    <MESSAGE value="added branch for joshua" />
+    <option name="LAST_COMMIT_MESSAGE" value="added branch for joshua" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
