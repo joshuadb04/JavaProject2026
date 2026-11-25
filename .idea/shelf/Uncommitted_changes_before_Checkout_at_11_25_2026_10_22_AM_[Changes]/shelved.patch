@@ -1,0 +1,212 @@
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"AutoImportSettings\">\r\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\r\n  </component>\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"b4ca5358-77a6-4989-8706-1907ac9e9ec4\" name=\"Changes\" comment=\"added branch for joshua\">\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/controller/Controller.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/controller/IControllerMtoV.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/controller/IControllerVtoM.java\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/.idea/workspace.xml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/.idea/workspace.xml\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/src/main/java/controller/DeleteMe.java\" beforeDir=\"false\" />\r\n    </list>\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"EmbeddingIndexingInfo\">\r\n    <option name=\"cachedIndexableFilesCount\" value=\"15\" />\r\n  </component>\r\n  <component name=\"FileTemplateManagerImpl\">\r\n    <option name=\"RECENT_TEMPLATES\">\r\n      <list>\r\n        <option value=\"FxmlFile\" />\r\n        <option value=\"Interface\" />\r\n        <option value=\"Class\" />\r\n      </list>\r\n    </option>\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"GitHubPullRequestSearchHistory\">{\r\n  &quot;lastFilter&quot;: {\r\n    &quot;state&quot;: &quot;OPEN&quot;,\r\n    &quot;assignee&quot;: &quot;joshuadb04&quot;\r\n  }\r\n}</component>\r\n  <component name=\"GithubPullRequestsUISettings\">{\r\n  &quot;selectedUrlAndAccountId&quot;: {\r\n    &quot;url&quot;: &quot;https://github.com/joshuadb04/JavaProject2026.git&quot;,\r\n    &quot;accountId&quot;: &quot;dc9a998b-dfd1-49fd-8e49-a6b9b27fa800&quot;\r\n  }\r\n}</component>\r\n  <component name=\"McpProjectServerCommands\">\r\n    <commands />\r\n    <urls />\r\n  </component>\r\n  <component name=\"NextEditCompletionFeaturesState\">\r\n    <decayedCancelled>\r\n      <entry key=\"MS100\" value=\"1.0000000000017382\" />\r\n      <entry key=\"MS500\" value=\"1.006352799282834\" />\r\n      <entry key=\"S2\" value=\"1.995054368865209\" />\r\n      <entry key=\"S5\" value=\"4.768994519705775\" />\r\n      <entry key=\"S10\" value=\"7.561603736769885\" />\r\n      <entry key=\"S30\" value=\"13.292781635409485\" />\r\n      <entry key=\"S60\" value=\"17.077469630793114\" />\r\n      <entry key=\"M2\" value=\"20.03606939355339\" />\r\n      <entry key=\"M5\" value=\"24.27698774954502\" />\r\n      <entry key=\"M10\" value=\"34.491004779167845\" />\r\n      <entry key=\"M15\" value=\"47.1113875579219\" />\r\n      <entry key=\"M30\" value=\"83.3866590597503\" />\r\n      <entry key=\"H1\" value=\"129.34118333953484\" />\r\n      <entry key=\"H2\" value=\"168.69769586299034\" />\r\n      <entry key=\"H4\" value=\"194.93835138448412\" />\r\n      <entry key=\"D1\" value=\"221.19525822768045\" />\r\n      <entry key=\"W1\" value=\"226.15862859466876\" />\r\n    </decayedCancelled>\r\n    <decayedSelected>\r\n      <entry key=\"MS100\" value=\"3.0935130259304153E-233\" />\r\n      <entry key=\"MS500\" value=\"3.148403523867169E-47\" />\r\n      <entry key=\"S2\" value=\"2.368768381655222E-12\" />\r\n      <entry key=\"S5\" value=\"2.2377369803239167E-5\" />\r\n      <entry key=\"S10\" value=\"0.004730472471459818\" />\r\n      <entry key=\"S30\" value=\"0.16786809931580918\" />\r\n      <entry key=\"S60\" value=\"0.409717096684785\" />\r\n      <entry key=\"M2\" value=\"0.6400914752477275\" />\r\n      <entry key=\"M5\" value=\"0.8365628854835593\" />\r\n      <entry key=\"M10\" value=\"0.9164856777451228\" />\r\n      <entry key=\"M15\" value=\"0.9573157765966548\" />\r\n      <entry key=\"M30\" value=\"1.0934425237525898\" />\r\n      <entry key=\"H1\" value=\"1.3355919555709184\" />\r\n      <entry key=\"H2\" value=\"1.5844984158073154\" />\r\n      <entry key=\"H4\" value=\"1.765643683235533\" />\r\n      <entry key=\"D1\" value=\"1.9566211179990076\" />\r\n      <entry key=\"W1\" value=\"1.9936879957255143\" />\r\n    </decayedSelected>\r\n    <decayedShown>\r\n      <entry key=\"MS100\" value=\"5.789744686575029E-10\" />\r\n      <entry key=\"MS500\" value=\"0.02051303400981159\" />\r\n      <entry key=\"S2\" value=\"1.338483029282786\" />\r\n      <entry key=\"S5\" value=\"4.419519634973841\" />\r\n      <entry key=\"S10\" value=\"7.371606003720654\" />\r\n      <entry key=\"S30\" value=\"13.385609282010135\" />\r\n      <entry key=\"S60\" value=\"17.445222509448957\" />\r\n      <entry key=\"M2\" value=\"20.653202878664903\" />\r\n      <entry key=\"M5\" value=\"25.103664529875303\" />\r\n      <entry key=\"M10\" value=\"35.402302107603205\" />\r\n      <entry key=\"M15\" value=\"48.065075712237025\" />\r\n      <entry key=\"M30\" value=\"84.47794586805577\" />\r\n      <entry key=\"H1\" value=\"130.675400053452\" />\r\n      <entry key=\"H2\" value=\"170.28135692276624\" />\r\n      <entry key=\"H4\" value=\"196.70352238453822\" />\r\n      <entry key=\"D1\" value=\"223.15179112031936\" />\r\n      <entry key=\"W1\" value=\"228.15230372546688\" />\r\n    </decayedShown>\r\n  </component>\r\n  <component name=\"ProjectColorInfo\">{\r\n  &quot;associatedIndex&quot;: 2,\r\n  &quot;fromUser&quot;: false\r\n}</component>\r\n  <component name=\"ProjectId\" id=\"3MUzfZKNcGdkz2zr4XITAb5c30y\" />\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\"><![CDATA[{\r\n  \"keyToString\": {\r\n    \"ModuleVcsDetector.initialDetectionPerformed\": \"true\",\r\n    \"RunOnceActivity.MCP Project settings loaded\": \"true\",\r\n    \"RunOnceActivity.ShowReadmeOnStart\": \"true\",\r\n    \"RunOnceActivity.git.unshallow\": \"true\",\r\n    \"RunOnceActivity.typescript.service.memoryLimit.init\": \"true\",\r\n    \"codeWithMe.voiceChat.enabledByDefault\": \"false\",\r\n    \"com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1\": \"true\",\r\n    \"git-widget-placeholder\": \"joshua\",\r\n    \"junie.onboarding.icon.badge.shown\": \"true\",\r\n    \"kotlin-language-version-configured\": \"true\",\r\n    \"last_opened_file_path\": \"C:/Users/ADMIN/Documents/Java2026/JavaProject2026\",\r\n    \"node.js.detected.package.eslint\": \"true\",\r\n    \"node.js.detected.package.tslint\": \"true\",\r\n    \"node.js.selected.package.eslint\": \"(autodetect)\",\r\n    \"node.js.selected.package.tslint\": \"(autodetect)\",\r\n    \"nodejs_package_manager_path\": \"npm\",\r\n    \"project.structure.last.edited\": \"Modules\",\r\n    \"project.structure.proportion\": \"0.0\",\r\n    \"project.structure.side.proportion\": \"0.0\",\r\n    \"settings.editor.selected.configurable\": \"terminal\",\r\n    \"to.speed.mode.migration.done\": \"true\"\r\n  }\r\n}]]></component>\r\n  <component name=\"SharedIndexes\">\r\n    <attachedChunks>\r\n      <set>\r\n        <option value=\"bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63\" />\r\n        <option value=\"bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63\" />\r\n      </set>\r\n    </attachedChunks>\r\n  </component>\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"b4ca5358-77a6-4989-8706-1907ac9e9ec4\" name=\"Changes\" comment=\"\" />\r\n      <created>1795420039959</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1795420039959</updated>\r\n    </task>\r\n    <servers />\r\n  </component>\r\n  <component name=\"TypeScriptGeneratedFilesManager\">\r\n    <option name=\"version\" value=\"3\" />\r\n  </component>\r\n  <component name=\"Vcs.Log.Tabs.Properties\">\r\n    <option name=\"TAB_STATES\">\r\n      <map>\r\n        <entry key=\"MAIN\">\r\n          <value>\r\n            <State />\r\n          </value>\r\n        </entry>\r\n      </map>\r\n    </option>\r\n  </component>\r\n  <component name=\"VcsManagerConfiguration\">\r\n    <MESSAGE value=\"Added README.md\" />\r\n    <MESSAGE value=\"Added dev guidance and edited readme\" />\r\n    <MESSAGE value=\"added branch for joshua\" />\r\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"added branch for joshua\" />\r\n  </component>\r\n  <component name=\"XSLT-Support.FileAssociations.UIState\">\r\n    <expand />\r\n    <select />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision fc22a78cd54dbac8924b744af2bed06a0ced38c7)
++++ b/.idea/workspace.xml	(date 1795594474815)
+@@ -4,12 +4,8 @@
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="b4ca5358-77a6-4989-8706-1907ac9e9ec4" name="Changes" comment="added branch for joshua">
+-      <change afterPath="$PROJECT_DIR$/src/main/java/controller/Controller.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/controller/IControllerMtoV.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/controller/IControllerVtoM.java" afterDir="false" />
++    <list default="true" id="b4ca5358-77a6-4989-8706-1907ac9e9ec4" name="Changes" comment="Added partial stuff for the controller">
+       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/DeleteMe.java" beforeDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -17,7 +13,7 @@
+     <option name="LAST_RESOLUTION" value="IGNORE" />
+   </component>
+   <component name="EmbeddingIndexingInfo">
+-    <option name="cachedIndexableFilesCount" value="15" />
++    <option name="cachedIndexableFilesCount" value="17" />
+   </component>
+   <component name="FileTemplateManagerImpl">
+     <option name="RECENT_TEMPLATES">
+@@ -49,61 +45,61 @@
+   </component>
+   <component name="NextEditCompletionFeaturesState">
+     <decayedCancelled>
+-      <entry key="MS100" value="1.0000000000017382" />
+-      <entry key="MS500" value="1.006352799282834" />
+-      <entry key="S2" value="1.995054368865209" />
+-      <entry key="S5" value="4.768994519705775" />
+-      <entry key="S10" value="7.561603736769885" />
+-      <entry key="S30" value="13.292781635409485" />
+-      <entry key="S60" value="17.077469630793114" />
+-      <entry key="M2" value="20.03606939355339" />
+-      <entry key="M5" value="24.27698774954502" />
+-      <entry key="M10" value="34.491004779167845" />
+-      <entry key="M15" value="47.1113875579219" />
+-      <entry key="M30" value="83.3866590597503" />
+-      <entry key="H1" value="129.34118333953484" />
+-      <entry key="H2" value="168.69769586299034" />
+-      <entry key="H4" value="194.93835138448412" />
+-      <entry key="D1" value="221.19525822768045" />
+-      <entry key="W1" value="226.15862859466876" />
++      <entry key="MS100" value="1.0000000508589764" />
++      <entry key="MS500" value="1.0557591257373353" />
++      <entry key="S2" value="2.8317716165894598" />
++      <entry key="S5" value="6.917072925546534" />
++      <entry key="S10" value="11.6180928186624" />
++      <entry key="S30" value="20.379526381380142" />
++      <entry key="S60" value="25.62269619389574" />
++      <entry key="M2" value="29.616599775134265" />
++      <entry key="M5" value="34.60672988137215" />
++      <entry key="M10" value="45.04075467166752" />
++      <entry key="M15" value="57.71713365226064" />
++      <entry key="M30" value="94.05447465919387" />
++      <entry key="H1" value="140.0895375113128" />
++      <entry key="H2" value="179.53522797416426" />
++      <entry key="H4" value="205.84489877763025" />
++      <entry key="D1" value="232.17764482043674" />
++      <entry key="W1" value="237.15605735536087" />
+     </decayedCancelled>
+     <decayedSelected>
+-      <entry key="MS100" value="3.0935130259304153E-233" />
+-      <entry key="MS500" value="3.148403523867169E-47" />
+-      <entry key="S2" value="2.368768381655222E-12" />
+-      <entry key="S5" value="2.2377369803239167E-5" />
+-      <entry key="S10" value="0.004730472471459818" />
+-      <entry key="S30" value="0.16786809931580918" />
+-      <entry key="S60" value="0.409717096684785" />
+-      <entry key="M2" value="0.6400914752477275" />
+-      <entry key="M5" value="0.8365628854835593" />
+-      <entry key="M10" value="0.9164856777451228" />
+-      <entry key="M15" value="0.9573157765966548" />
+-      <entry key="M30" value="1.0934425237525898" />
+-      <entry key="H1" value="1.3355919555709184" />
+-      <entry key="H2" value="1.5844984158073154" />
+-      <entry key="H4" value="1.765643683235533" />
+-      <entry key="D1" value="1.9566211179990076" />
+-      <entry key="W1" value="1.9936879957255143" />
++      <entry key="MS100" value="2.5582563922262476E-262" />
++      <entry key="MS500" value="4.803843091957226E-53" />
++      <entry key="S2" value="8.325248457594811E-14" />
++      <entry key="S5" value="5.863526352677833E-6" />
++      <entry key="S10" value="0.0024214719392712004" />
++      <entry key="S30" value="0.13428468360081228" />
++      <entry key="S60" value="0.36644874621263546" />
++      <entry key="M2" value="0.605350102182745" />
++      <entry key="M5" value="0.8180962909761438" />
++      <entry key="M10" value="0.9063138104181458" />
++      <entry key="M15" value="0.9502192545422348" />
++      <entry key="M30" value="1.0893821744124206" />
++      <entry key="H1" value="1.3331098801389882" />
++      <entry key="H2" value="1.5830254084710673" />
++      <entry key="H4" value="1.7648227891264723" />
++      <entry key="D1" value="1.9564694745312554" />
++      <entry key="W1" value="1.9936659212420373" />
+     </decayedSelected>
+     <decayedShown>
+-      <entry key="MS100" value="5.789744686575029E-10" />
+-      <entry key="MS500" value="0.02051303400981159" />
+-      <entry key="S2" value="1.338483029282786" />
+-      <entry key="S5" value="4.419519634973841" />
+-      <entry key="S10" value="7.371606003720654" />
+-      <entry key="S30" value="13.385609282010135" />
+-      <entry key="S60" value="17.445222509448957" />
+-      <entry key="M2" value="20.653202878664903" />
+-      <entry key="M5" value="25.103664529875303" />
+-      <entry key="M10" value="35.402302107603205" />
+-      <entry key="M15" value="48.065075712237025" />
+-      <entry key="M30" value="84.47794586805577" />
+-      <entry key="H1" value="130.675400053452" />
+-      <entry key="H2" value="170.28135692276624" />
+-      <entry key="H4" value="196.70352238453822" />
+-      <entry key="D1" value="223.15179112031936" />
+-      <entry key="W1" value="228.15230372546688" />
++      <entry key="MS100" value="2.6910106254015356E-6" />
++      <entry key="MS500" value="0.13198757931748525" />
++      <entry key="S2" value="2.3316828374213188" />
++      <entry key="S5" value="6.595560646137013" />
++      <entry key="S10" value="11.397813903532711" />
++      <entry key="S30" value="20.410787906231935" />
++      <entry key="S60" value="25.929851569153207" />
++      <entry key="M2" value="30.189290532116885" />
++      <entry key="M5" value="35.41076308770548" />
++      <entry key="M10" value="45.939737391868185" />
++      <entry key="M15" value="58.66228468675809" />
++      <entry key="M30" value="95.1409750755008" />
++      <entry key="H1" value="141.420907605939" />
++      <entry key="H2" value="181.11723323627135" />
++      <entry key="H4" value="207.60915731421295" />
++      <entry key="D1" value="234.1340107775995" />
++      <entry key="W1" value="239.14970822625247" />
+     </decayedShown>
+   </component>
+   <component name="ProjectColorInfo">{
+@@ -114,31 +110,31 @@
+   <component name="ProjectViewState">
+     <option name="showLibraryContents" value="true" />
+   </component>
+-  <component name="PropertiesComponent"><![CDATA[{
+-  "keyToString": {
+-    "ModuleVcsDetector.initialDetectionPerformed": "true",
+-    "RunOnceActivity.MCP Project settings loaded": "true",
+-    "RunOnceActivity.ShowReadmeOnStart": "true",
+-    "RunOnceActivity.git.unshallow": "true",
+-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+-    "codeWithMe.voiceChat.enabledByDefault": "false",
+-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+-    "git-widget-placeholder": "joshua",
+-    "junie.onboarding.icon.badge.shown": "true",
+-    "kotlin-language-version-configured": "true",
+-    "last_opened_file_path": "C:/Users/ADMIN/Documents/Java2026/JavaProject2026",
+-    "node.js.detected.package.eslint": "true",
+-    "node.js.detected.package.tslint": "true",
+-    "node.js.selected.package.eslint": "(autodetect)",
+-    "node.js.selected.package.tslint": "(autodetect)",
+-    "nodejs_package_manager_path": "npm",
+-    "project.structure.last.edited": "Modules",
+-    "project.structure.proportion": "0.0",
+-    "project.structure.side.proportion": "0.0",
+-    "settings.editor.selected.configurable": "terminal",
+-    "to.speed.mode.migration.done": "true"
++  <component name="PropertiesComponent">{
++  &quot;keyToString&quot;: {
++    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
++    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
++    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
++    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
++    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
++    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
++    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
++    &quot;git-widget-placeholder&quot;: &quot;joshua&quot;,
++    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
++    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
++    &quot;last_opened_file_path&quot;: &quot;C:/Users/ADMIN/Documents/Java2026/JavaProject2026&quot;,
++    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
++    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
++    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
++    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
++    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
++    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
++    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
++    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
++    &quot;settings.editor.selected.configurable&quot;: &quot;terminal&quot;,
++    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+   }
+-}]]></component>
++}</component>
+   <component name="SharedIndexes">
+     <attachedChunks>
+       <set>
+@@ -175,7 +171,8 @@
+     <MESSAGE value="Added README.md" />
+     <MESSAGE value="Added dev guidance and edited readme" />
+     <MESSAGE value="added branch for joshua" />
+-    <option name="LAST_COMMIT_MESSAGE" value="added branch for joshua" />
++    <MESSAGE value="Added partial stuff for the controller" />
++    <option name="LAST_COMMIT_MESSAGE" value="Added partial stuff for the controller" />
+   </component>
+   <component name="XSLT-Support.FileAssociations.UIState">
+     <expand />
