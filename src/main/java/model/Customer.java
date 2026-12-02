@@ -5,6 +5,7 @@ public class Customer {
     private final int id;
     private final double arrivalTime;
     private double departureTime;
+    private double serviceStartTime;
 
     public Customer(double arrivalTime) {
         id = nextId++;
@@ -34,5 +35,13 @@ public class Customer {
 
     public double getTimeInShop() {
         return departureTime - arrivalTime;
+    }
+
+    public double getServiceStartTime() {
+        return serviceStartTime;
+    }
+
+    public void setServiceStartTime(double serviceStartTime) {
+        this.serviceStartTime = serviceStartTime;
     }
 }

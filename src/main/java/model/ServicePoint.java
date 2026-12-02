@@ -70,6 +70,10 @@ public class ServicePoint {
         return customer;
     }
 
+    public ArrayList<Customer> getCustomersInService() {
+        return customersInService;
+    }
+
     public boolean endService(Customer customer) {
         return customersInService.remove(customer);
     }
