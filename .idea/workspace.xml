@@ -4,12 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b4ca5358-77a6-4989-8706-1907ac9e9ec4" name="Changes" comment="added branch for joshua">
-      <change afterPath="$PROJECT_DIR$/src/test/java/model/EventListTest.java" afterDir="false" />
+    <list default="true" id="b4ca5358-77a6-4989-8706-1907ac9e9ec4" name="Changes" comment="test: add chronological event ordering test">
+      <change afterPath="$PROJECT_DIR$/src/test/java/model/ClockTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/Clock.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Clock.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/simulator_view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/simulator_view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -122,6 +119,8 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "JUnit.ClockTest.clockIsSingleton.executor": "Run",
+    "JUnit.EventListTest.eventsAreRetrievedInChronologicalOrder.executor": "Run",
     "JUnit.EventListTest.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
@@ -142,10 +141,50 @@
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "terminal",
+    "settings.editor.selected.configurable": "project.propCompiler",
     "to.speed.mode.migration.done": "true"
   }
 }]]></component>
+  <component name="RunManager" selected="JUnit.ClockTest.clockIsSingleton">
+    <configuration name="ClockTest.clockIsSingleton" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="JavaProject2026" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="model.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="model" />
+      <option name="MAIN_CLASS_NAME" value="model.ClockTest" />
+      <option name="METHOD_NAME" value="clockIsSingleton" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="EventListTest.eventsAreRetrievedInChronologicalOrder" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="JavaProject2026" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="model.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="model" />
+      <option name="MAIN_CLASS_NAME" value="model.EventListTest" />
+      <option name="METHOD_NAME" value="eventsAreRetrievedInChronologicalOrder" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.ClockTest.clockIsSingleton" />
+        <item itemvalue="JUnit.EventListTest.eventsAreRetrievedInChronologicalOrder" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -194,18 +233,8 @@
     <MESSAGE value="Added README.md" />
     <MESSAGE value="Added dev guidance and edited readme" />
     <MESSAGE value="added branch for joshua" />
-    <option name="LAST_COMMIT_MESSAGE" value="added branch for joshua" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/model/EventManager.java</url>
-          <line>11</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+    <MESSAGE value="test: add chronological event ordering test" />
+    <option name="LAST_COMMIT_MESSAGE" value="test: add chronological event ordering test" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
