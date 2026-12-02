@@ -1,0 +1,96 @@
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"AutoImportSettings\">\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\n  </component>\n  <component name=\"ChangeListManager\">\n    <list default=\"true\" id=\"b4ca5358-77a6-4989-8706-1907ac9e9ec4\" name=\"Changes\" comment=\"Added dev guidance and edited readme\">\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/model/Event.java\" afterDir=\"false\" />\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/model/EventList.java\" afterDir=\"false\" />\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/model/EventManager.java\" afterDir=\"false\" />\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/model/EventType.java\" afterDir=\"false\" />\n    </list>\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\n  </component>\n  <component name=\"EmbeddingIndexingInfo\">\n    <option name=\"cachedIndexableFilesCount\" value=\"12\" />\n  </component>\n  <component name=\"FileTemplateManagerImpl\">\n    <option name=\"RECENT_TEMPLATES\">\n      <list>\n        <option value=\"FxmlFile\" />\n        <option value=\"Enum\" />\n        <option value=\"Interface\" />\n        <option value=\"Class\" />\n      </list>\n    </option>\n  </component>\n  <component name=\"Git.Settings\">\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\n      <map>\n        <entry key=\"$PROJECT_DIR$\" value=\"main\" />\n      </map>\n    </option>\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\n  </component>\n  <component name=\"GitHubPullRequestSearchHistory\">{\n  &quot;lastFilter&quot;: {\n    &quot;state&quot;: &quot;OPEN&quot;,\n    &quot;assignee&quot;: &quot;joshuadb04&quot;\n  }\n}</component>\n  <component name=\"GithubPullRequestsUISettings\"><![CDATA[{\n  \"selectedUrlAndAccountId\": {\n    \"url\": \"https://github.com/joshuadb04/JavaProject2026.git\",\n    \"accountId\": \"1734773e-827f-4b83-9721-f3fba4783d04\"\n  }\n}]]></component>\n  <component name=\"McpProjectServerCommands\">\n    <commands />\n    <urls />\n  </component>\n  <component name=\"NextEditCompletionFeaturesState\">\n    <decayedCancelled>\n      <entry key=\"MS100\" value=\"1.0000000000017382\" />\n      <entry key=\"MS500\" value=\"1.006352799282834\" />\n      <entry key=\"S2\" value=\"1.995054368865209\" />\n      <entry key=\"S5\" value=\"4.768994519705775\" />\n      <entry key=\"S10\" value=\"7.561603736769885\" />\n      <entry key=\"S30\" value=\"13.292781635409485\" />\n      <entry key=\"S60\" value=\"17.077469630793114\" />\n      <entry key=\"M2\" value=\"20.03606939355339\" />\n      <entry key=\"M5\" value=\"24.27698774954502\" />\n      <entry key=\"M10\" value=\"34.491004779167845\" />\n      <entry key=\"M15\" value=\"47.1113875579219\" />\n      <entry key=\"M30\" value=\"83.3866590597503\" />\n      <entry key=\"H1\" value=\"129.34118333953484\" />\n      <entry key=\"H2\" value=\"168.69769586299034\" />\n      <entry key=\"H4\" value=\"194.93835138448412\" />\n      <entry key=\"D1\" value=\"221.19525822768045\" />\n      <entry key=\"W1\" value=\"226.15862859466876\" />\n    </decayedCancelled>\n    <decayedSelected>\n      <entry key=\"MS100\" value=\"3.0935130259304153E-233\" />\n      <entry key=\"MS500\" value=\"3.148403523867169E-47\" />\n      <entry key=\"S2\" value=\"2.368768381655222E-12\" />\n      <entry key=\"S5\" value=\"2.2377369803239167E-5\" />\n      <entry key=\"S10\" value=\"0.004730472471459818\" />\n      <entry key=\"S30\" value=\"0.16786809931580918\" />\n      <entry key=\"S60\" value=\"0.409717096684785\" />\n      <entry key=\"M2\" value=\"0.6400914752477275\" />\n      <entry key=\"M5\" value=\"0.8365628854835593\" />\n      <entry key=\"M10\" value=\"0.9164856777451228\" />\n      <entry key=\"M15\" value=\"0.9573157765966548\" />\n      <entry key=\"M30\" value=\"1.0934425237525898\" />\n      <entry key=\"H1\" value=\"1.3355919555709184\" />\n      <entry key=\"H2\" value=\"1.5844984158073154\" />\n      <entry key=\"H4\" value=\"1.765643683235533\" />\n      <entry key=\"D1\" value=\"1.9566211179990076\" />\n      <entry key=\"W1\" value=\"1.9936879957255143\" />\n    </decayedSelected>\n    <decayedShown>\n      <entry key=\"MS100\" value=\"5.789744686575029E-10\" />\n      <entry key=\"MS500\" value=\"0.02051303400981159\" />\n      <entry key=\"S2\" value=\"1.338483029282786\" />\n      <entry key=\"S5\" value=\"4.419519634973841\" />\n      <entry key=\"S10\" value=\"7.371606003720654\" />\n      <entry key=\"S30\" value=\"13.385609282010135\" />\n      <entry key=\"S60\" value=\"17.445222509448957\" />\n      <entry key=\"M2\" value=\"20.653202878664903\" />\n      <entry key=\"M5\" value=\"25.103664529875303\" />\n      <entry key=\"M10\" value=\"35.402302107603205\" />\n      <entry key=\"M15\" value=\"48.065075712237025\" />\n      <entry key=\"M30\" value=\"84.47794586805577\" />\n      <entry key=\"H1\" value=\"130.675400053452\" />\n      <entry key=\"H2\" value=\"170.28135692276624\" />\n      <entry key=\"H4\" value=\"196.70352238453822\" />\n      <entry key=\"D1\" value=\"223.15179112031936\" />\n      <entry key=\"W1\" value=\"228.15230372546688\" />\n    </decayedShown>\n  </component>\n  <component name=\"ProjectColorInfo\">{\n  &quot;associatedIndex&quot;: 2,\n  &quot;fromUser&quot;: false\n}</component>\n  <component name=\"ProjectId\" id=\"3MUzfZKNcGdkz2zr4XITAb5c30y\" />\n  <component name=\"ProjectViewState\">\n    <option name=\"showLibraryContents\" value=\"true\" />\n  </component>\n  <component name=\"PropertiesComponent\"><![CDATA[{\n  \"keyToString\": {\n    \"ModuleVcsDetector.initialDetectionPerformed\": \"true\",\n    \"RunOnceActivity.MCP Project settings loaded\": \"true\",\n    \"RunOnceActivity.ShowReadmeOnStart\": \"true\",\n    \"RunOnceActivity.git.unshallow\": \"true\",\n    \"RunOnceActivity.typescript.service.memoryLimit.init\": \"true\",\n    \"codeWithMe.voiceChat.enabledByDefault\": \"false\",\n    \"com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1\": \"true\",\n    \"git-widget-placeholder\": \"amber-time-events\",\n    \"junie.onboarding.icon.badge.shown\": \"true\",\n    \"kotlin-language-version-configured\": \"true\",\n    \"last_opened_file_path\": \"C:/Users/ADMIN/Documents/Java2026/JavaProject2026\",\n    \"node.js.detected.package.eslint\": \"true\",\n    \"node.js.detected.package.tslint\": \"true\",\n    \"node.js.selected.package.eslint\": \"(autodetect)\",\n    \"node.js.selected.package.tslint\": \"(autodetect)\",\n    \"nodejs_package_manager_path\": \"npm\",\n    \"project.structure.last.edited\": \"Modules\",\n    \"project.structure.proportion\": \"0.0\",\n    \"project.structure.side.proportion\": \"0.0\",\n    \"to.speed.mode.migration.done\": \"true\"\n  }\n}]]></component>\n  <component name=\"SharedIndexes\">\n    <attachedChunks>\n      <set>\n        <option value=\"bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63\" />\n        <option value=\"bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63\" />\n      </set>\n    </attachedChunks>\n  </component>\n  <component name=\"TaskManager\">\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\n      <changelist id=\"b4ca5358-77a6-4989-8706-1907ac9e9ec4\" name=\"Changes\" comment=\"\" />\n      <created>1795420039959</created>\n      <option name=\"number\" value=\"Default\" />\n      <option name=\"presentableId\" value=\"Default\" />\n      <updated>1795420039959</updated>\n    </task>\n    <servers />\n  </component>\n  <component name=\"TypeScriptGeneratedFilesManager\">\n    <option name=\"version\" value=\"3\" />\n  </component>\n  <component name=\"Vcs.Log.Tabs.Properties\">\n    <option name=\"TAB_STATES\">\n      <map>\n        <entry key=\"MAIN\">\n          <value>\n            <State>\n              <option name=\"FILTERS\">\n                <map>\n                  <entry key=\"branch\">\n                    <value>\n                      <list>\n                        <option value=\"amber-time-events\" />\n                      </list>\n                    </value>\n                  </entry>\n                </map>\n              </option>\n            </State>\n          </value>\n        </entry>\n      </map>\n    </option>\n  </component>\n  <component name=\"VcsManagerConfiguration\">\n    <MESSAGE value=\"Added README.md\" />\n    <MESSAGE value=\"Added dev guidance and edited readme\" />\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"Added dev guidance and edited readme\" />\n  </component>\n  <component name=\"XDebuggerManager\">\n    <breakpoint-manager>\n      <breakpoints>\n        <line-breakpoint enabled=\"true\" type=\"java-line\">\n          <url>file://$PROJECT_DIR$/src/main/java/model/EventManager.java</url>\n          <line>11</line>\n          <option name=\"timeStamp\" value=\"1\" />\n        </line-breakpoint>\n      </breakpoints>\n    </breakpoint-manager>\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision c227fe3e57478d0ffa23f071c48d9b9a47f70638)
++++ b/.idea/workspace.xml	(date 1795763020306)
+@@ -4,12 +4,7 @@
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="b4ca5358-77a6-4989-8706-1907ac9e9ec4" name="Changes" comment="Added dev guidance and edited readme">
+-      <change afterPath="$PROJECT_DIR$/src/main/java/model/Event.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/model/EventList.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/model/EventManager.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/model/EventType.java" afterDir="false" />
+-    </list>
++    <list default="true" id="b4ca5358-77a6-4989-8706-1907ac9e9ec4" name="Changes" comment="Added dev guidance and edited readme" />
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+@@ -42,12 +37,12 @@
+     &quot;assignee&quot;: &quot;joshuadb04&quot;
+   }
+ }</component>
+-  <component name="GithubPullRequestsUISettings"><![CDATA[{
+-  "selectedUrlAndAccountId": {
+-    "url": "https://github.com/joshuadb04/JavaProject2026.git",
+-    "accountId": "1734773e-827f-4b83-9721-f3fba4783d04"
++  <component name="GithubPullRequestsUISettings">{
++  &quot;selectedUrlAndAccountId&quot;: {
++    &quot;url&quot;: &quot;https://github.com/joshuadb04/JavaProject2026.git&quot;,
++    &quot;accountId&quot;: &quot;1734773e-827f-4b83-9721-f3fba4783d04&quot;
+   }
+-}]]></component>
++}</component>
+   <component name="McpProjectServerCommands">
+     <commands />
+     <urls />
+@@ -119,30 +114,30 @@
+   <component name="ProjectViewState">
+     <option name="showLibraryContents" value="true" />
+   </component>
+-  <component name="PropertiesComponent"><![CDATA[{
+-  "keyToString": {
+-    "ModuleVcsDetector.initialDetectionPerformed": "true",
+-    "RunOnceActivity.MCP Project settings loaded": "true",
+-    "RunOnceActivity.ShowReadmeOnStart": "true",
+-    "RunOnceActivity.git.unshallow": "true",
+-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+-    "codeWithMe.voiceChat.enabledByDefault": "false",
+-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+-    "git-widget-placeholder": "amber-time-events",
+-    "junie.onboarding.icon.badge.shown": "true",
+-    "kotlin-language-version-configured": "true",
+-    "last_opened_file_path": "C:/Users/ADMIN/Documents/Java2026/JavaProject2026",
+-    "node.js.detected.package.eslint": "true",
+-    "node.js.detected.package.tslint": "true",
+-    "node.js.selected.package.eslint": "(autodetect)",
+-    "node.js.selected.package.tslint": "(autodetect)",
+-    "nodejs_package_manager_path": "npm",
+-    "project.structure.last.edited": "Modules",
+-    "project.structure.proportion": "0.0",
+-    "project.structure.side.proportion": "0.0",
+-    "to.speed.mode.migration.done": "true"
++  <component name="PropertiesComponent">{
++  &quot;keyToString&quot;: {
++    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
++    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
++    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
++    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
++    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
++    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
++    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
++    &quot;git-widget-placeholder&quot;: &quot;amber-time-events&quot;,
++    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
++    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
++    &quot;last_opened_file_path&quot;: &quot;C:/Users/ADMIN/Documents/Java2026/JavaProject2026&quot;,
++    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
++    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
++    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
++    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
++    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
++    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
++    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
++    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
++    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+   }
+-}]]></component>
++}</component>
+   <component name="SharedIndexes">
+     <attachedChunks>
+       <set>
