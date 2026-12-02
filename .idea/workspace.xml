@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b4ca5358-77a6-4989-8706-1907ac9e9ec4" name="Changes" comment="test: add chronological event ordering test">
-      <change afterPath="$PROJECT_DIR$/src/test/java/model/ClockTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="b4ca5358-77a6-4989-8706-1907ac9e9ec4" name="Changes" comment="Add Clock Singleton and EventList tests">
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/SimulatorInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/SimulatorInterface.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -234,7 +233,8 @@
     <MESSAGE value="Added dev guidance and edited readme" />
     <MESSAGE value="added branch for joshua" />
     <MESSAGE value="test: add chronological event ordering test" />
-    <option name="LAST_COMMIT_MESSAGE" value="test: add chronological event ordering test" />
+    <MESSAGE value="Add Clock Singleton and EventList tests" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add Clock Singleton and EventList tests" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
