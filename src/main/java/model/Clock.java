@@ -14,11 +14,13 @@ public class Clock {
             }
             return instance;
         }
-        public void setTime(long newTime){
+        public void setTime(double newTime){
             currentTime = newTime;
         }
 
         public double getTime(){
             return currentTime;
         }
+
+        public void resetTime(){currentTime = 0.0;}
     }
