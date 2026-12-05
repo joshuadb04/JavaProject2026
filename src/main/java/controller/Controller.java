@@ -1,57 +1,56 @@
 package controller;
 
+import model.MyEngine;
+
 public class Controller implements IControllerVtoM, IControllerMtoV {
+
+    private MyEngine engine;
 
     public Controller() {
     }
 
     @Override
     public void startSimulation() {
-        // To be implemented later
+        engine = new MyEngine(this, 20, 1.0, 2);
+        engine.setSpeed(1.0);
+        engine.start();
     }
 
     @Override
     public void pauseSimulation() {
-        // To be implemented later
     }
 
     @Override
     public void resumeSimulation() {
-        // To be implemented later
     }
 
     @Override
     public void resetSimulation() {
-        // To be implemented later
     }
 
     @Override
     public void increaseSpeed() {
-        // To be implemented later
     }
 
     @Override
     public void decreaseSpeed() {
-        // To be implemented later
     }
 
     @Override
     public void updateArrivalRate(double arrivalRate) {
-        // To be implemented later
     }
 
     @Override
     public void showEndTime(double time) {
-        // To be implemented later
+        System.out.println("Simulation ended at: " + time);
     }
 
     @Override
     public void visualiseCustomer() {
-        // To be implemented later
+        // Terminal testing only.
     }
 
     @Override
     public void updateSimulationTime(double time) {
-        // To be implemented later
     }
 }
