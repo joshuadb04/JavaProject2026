@@ -11,6 +11,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.Node;
+
 import java.io.IOException;
 
 public class SettingsController {
@@ -40,13 +41,11 @@ public class SettingsController {
                 "Exponential",
                 "Uniform"
         );
-
     }
 
     @FXML
     private void startSimulation(ActionEvent event) throws IOException {
 
-        //checks that no fields are empty
         if (durationField.getText().isEmpty()
                 || cashierCountField.getText().isEmpty()
                 || distributionComboBox.getValue() == null
@@ -63,30 +62,48 @@ public class SettingsController {
             double averageTime = Double.parseDouble(averageServiceTimeField.getText());
             double variation = Double.parseDouble(serviceTimeVariationField.getText());
 
+            double arrivalRate = arrivalRateSlider.getValue();
+
             if (duration <= 0 || cashiers <= 0
-                    || averageTime <= 0 || variation < 0) {
+                    || averageTime <= 0 || variation < 0
+                    || arrivalRate <= 0
+                    || (distributionComboBox.getValue().equals("Normal") && variation <= 0)
+                    || (distributionComboBox.getValue().equals("Uniform") && variation <= 0)) {
 
                 showError("Please enter positive values. Variation can be zero.");
                 return;
             }
 
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/simulator_view.fxml")
+            );
+
+            Parent root = loader.load();
+
+            Controller simulationController = loader.getController();
+
+            simulationController.setSimulationSettings(
+                    duration,
+                    arrivalRate,
+                    cashiers,
+                    distributionComboBox.getValue(),
+                    averageTime,
+                    variation
+            );
+
+
+            Stage stage = (Stage) ((Node) event.getSource())
+                    .getScene().getWindow();
+
+            stage.setScene(new Scene(root));
+            stage.setTitle("Supermarket Simulation");
+            stage.show();
+
+            simulationController.startSimulation();
+
         } catch (NumberFormatException e) {
             showError("Please enter valid numbers in all fields.");
-            return;
         }
-
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/simulator_view.fxml")
-        );
-
-        Parent root = loader.load();
-
-        Stage stage = (Stage) ((Node) event.getSource())
-                .getScene().getWindow();
-
-        stage.setScene(new Scene(root));
-        stage.setTitle("Supermarket Simulation");
-        stage.show();
     }
 
     private void showError(String message) {
@@ -96,5 +113,4 @@ public class SettingsController {
         alert.setContentText(message);
         alert.showAndWait();
     }
-
 }

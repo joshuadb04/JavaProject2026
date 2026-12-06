@@ -23,7 +23,8 @@
                   AnchorPane.rightAnchor="0.0">
 
          <center>
-            <Pane prefHeight="750.0" prefWidth="1200.0">
+            <Pane fx:id="supermarketPane"
+                  prefHeight="750.0" prefWidth="1200.0">
 
                <children>
 
@@ -40,25 +41,19 @@
                              layoutX="96.0" layoutY="100.0"
                              width="100.0" stroke="BLACK"/>
 
-                  <Label layoutX="93.0" layoutY="165.0" text="DAIRY"/>
+                  <Label layoutX="93.0" layoutY="165.0" text="PRODUCE"/>
 
                   <Rectangle fill="DODGERBLUE" height="60.0"
                              layoutX="220.0" layoutY="100.0"
                              width="100.0" stroke="BLACK"/>
 
-                  <Label layoutX="220.0" layoutY="165.0" text="MEAT"/>
+                  <Label layoutX="220.0" layoutY="165.0" text="DELI"/>
 
                   <Rectangle fill="DODGERBLUE" height="60.0"
                              layoutX="346.0" layoutY="100.0"
                              width="100.0" stroke="BLACK"/>
 
                   <Label layoutX="344.0" layoutY="165.0" text="BAKERY"/>
-
-                  <Rectangle fill="DODGERBLUE" height="60.0"
-                             layoutX="477.0" layoutY="100.0"
-                             width="100.0" stroke="BLACK"/>
-
-                  <Label layoutX="478.0" layoutY="165.0" text="FROZEN"/>
 
                   <!-- Checkout -->
                   <Label layoutX="290.0" layoutY="245.0"
@@ -68,8 +63,12 @@
                              layoutX="290.0" layoutY="270.0"
                              width="50.0" stroke="BLACK"/>
 
+                  <Pane fx:id="cashierContainer"
+                        layoutX="290.0" layoutY="340.0"
+                        prefWidth="250.0" prefHeight="45.0"/>
+
                   <Label layoutX="290.0" layoutY="310.0"
-                         text="CASHIER 1"/>
+                         text="CASHIERS"/>
 
                   <!-- Queue -->
                   <Rectangle fill="DODGERBLUE" height="35.0"
@@ -94,31 +93,21 @@
                   <Label layoutX="650.0" layoutY="315.0"
                          text="EXIT"/>
 
-                  <!--customer placeholders-->
-                  <Circle fx:id="customer1" fill="DODGERBLUE"
-                          layoutX="100.0" layoutY="240.0"
-                          radius="10.0" stroke="BLACK"/>
-
-                  <Circle fx:id="customer2" fill="DODGERBLUE"
-                          layoutX="280.0" layoutY="220.0"
-                          radius="10.0" stroke="BLACK"/>
-
-                  <Circle fx:id="customer3" fill="DODGERBLUE"
-                          layoutX="170.0" layoutY="192.0"
-                          radius="10.0" stroke="BLACK"/>
-
                   <!--statistics-->
                   <Label layoutX="80.0" layoutY="380.0"
                          text="SIMULATION STATISTICS"/>
 
-                  <Label layoutX="80.0" layoutY="415.0"
+                  <Label fx:id="customersServedLabel"
+                         layoutX="80.0" layoutY="415.0"
                          text="Customers Served: 0"/>
 
-                  <Label layoutX="80.0" layoutY="445.0"
-                         text="Average Queue Length: 0"/>
+                  <Label fx:id="averageQueueLengthLabel"
+                         layoutX="80.0" layoutY="445.0"
+                         text="Checkout Queue: 0"/>
 
-                  <Label layoutX="80.0" layoutY="475.0"
-                         text="Average Waiting Time: 0 min"/>
+                  <Label fx:id="averageWaitingTimeLabel"
+                         layoutX="80.0" layoutY="475.0"
+                         text="Average Waiting Time in Shop: 0 min"/>
 
                   <!--simulation controls-->
                   <Button fx:id="pauseButton"
@@ -156,12 +145,13 @@
 
                   <Slider fx:id="arrivalRateSlider"
                           layoutX="500.0" layoutY="477.0"
-                          min="0.0" max="20.0"
+                          min="0.1" max="20.0"
                           prefWidth="180.0" value="5.0"
                           showTickLabels="true"
                           showTickMarks="true"/>
 
-                  <Label layoutX="500.0" layoutY="530.0"
+                  <Label fx:id="customersInsideLabel"
+                         layoutX="500.0" layoutY="530.0"
                          text="Customers Inside: 0"/>
 
                </children>
