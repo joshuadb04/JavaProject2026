@@ -1,57 +1,107 @@
 package controller;
 
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Slider;
+
 public class Controller implements IControllerVtoM, IControllerMtoV {
+
+    @FXML
+    private Button pauseButton;
+
+    @FXML
+    private Button resumeButton;
+
+    @FXML
+    private Button resetButton;
+
+    @FXML
+    private Slider speedSlider;
+
+    @FXML
+    private Slider arrivalRateSlider;
+
+    @FXML
+    private void handlePause() {
+        pauseSimulation();
+    }
+
+    @FXML
+    private void handleResume() {
+        resumeSimulation();
+    }
+
+    @FXML
+    private void handleReset() {
+        resetSimulation();
+    }
 
     public Controller() {
     }
 
+    @FXML
+    public void initialize() {
+        speedSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue.doubleValue() > oldValue.doubleValue()) {
+                increaseSpeed();
+            } else if (newValue.doubleValue() < oldValue.doubleValue()) {
+                decreaseSpeed();
+            }
+        });
+
+        arrivalRateSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            updateArrivalRate(newValue.doubleValue());
+        });
+    }
+
     @Override
     public void startSimulation() {
-        // To be implemented later
+        //to be implemented later
     }
 
     @Override
     public void pauseSimulation() {
-        // To be implemented later
+        //to be implemented later
     }
 
     @Override
     public void resumeSimulation() {
-        // To be implemented later
+        //to be implemented later
     }
 
     @Override
     public void resetSimulation() {
-        // To be implemented later
+        //to be implemented later
     }
 
     @Override
     public void increaseSpeed() {
-        // To be implemented later
+        //to be implemented later
     }
 
     @Override
     public void decreaseSpeed() {
-        // To be implemented later
+        //to be implemented later
     }
 
     @Override
     public void updateArrivalRate(double arrivalRate) {
-        // To be implemented later
+        //to be implemented later
     }
 
     @Override
     public void showEndTime(double time) {
-        // To be implemented later
+        //to be implemented later
     }
 
     @Override
     public void visualiseCustomer() {
-        // To be implemented later
+        //to be implemented later
     }
 
     @Override
     public void updateSimulationTime(double time) {
-        // To be implemented later
+        //to be implemented later
     }
 }
+
