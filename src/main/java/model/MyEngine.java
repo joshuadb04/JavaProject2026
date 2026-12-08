@@ -88,8 +88,6 @@ public class MyEngine extends Engine {
             default:
                 break;
         }
-
-        controller.updateSimulationTime(clock.getTime());
     }
 
     private void handleArrival() {

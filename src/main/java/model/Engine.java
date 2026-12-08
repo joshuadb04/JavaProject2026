@@ -92,6 +92,7 @@ public abstract class Engine extends Thread {
             waitIfPaused();
 
             clock.setTime(nextEvent.getEventTime());
+            controller.updateSimulationTime(clock.getTime());
 
             runBEvents();
             tryCEvents();

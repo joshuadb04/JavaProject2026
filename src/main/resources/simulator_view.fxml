@@ -17,7 +17,7 @@
                <children>
                   <Label layoutX="496.0" layoutY="23.0" text="SUPERMARKET LAYOUT">
                      <font>
-                        <Font size="20.0"/>
+                        <Font size="20.0" />
                      </font>
                   </Label>
                   <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="60.0" layoutX="421.0" layoutY="181.0" stroke="BLACK" strokeType="INSIDE" width="100.0" />
@@ -60,6 +60,8 @@
                   <Label layoutX="218.0" layoutY="649.0" text="Customers Waiting At Checkout:" />
                   <Label layoutX="218.0" layoutY="673.0" text="Customers Checking Out:" />
                   <Label layoutX="574.0" layoutY="415.0" text="CASHIERS" />
+                  <Label fx:id="simulationClockLabel" layoutX="716.0" layoutY="627.0" text="0" />
+                  <Label layoutX="639.0" layoutY="626.0" text="Time Elapsed:" />
                </children>
             </Pane>
          </center>

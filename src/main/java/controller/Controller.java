@@ -132,6 +132,9 @@ public class Controller implements IControllerVtoM, IControllerMtoV {
 
     @Override
     public void updateSimulationTime(double time) {
+        if (view != null) {
+            Platform.runLater(() -> view.updateSimulationTime(time));
+        }
     }
 
     @Override

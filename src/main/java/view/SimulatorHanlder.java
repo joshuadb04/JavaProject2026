@@ -29,6 +29,9 @@ public class SimulatorHanlder {
     @FXML private Label customersCheckingOutLabel;
     @FXML private Label averageTimeLabel;
 
+    @FXML
+    private Label simulationClockLabel;
+
     @FXML private Label produceCountLabel;
     @FXML private Label bakeryCountLabel;
     @FXML private Label deliCountLabel;
@@ -38,6 +41,12 @@ public class SimulatorHanlder {
     private Circle customerDot;
 
     private static final Controller controller = new Controller();
+
+    //TIME UPDATE SECTION
+
+    public void updateSimulationTime(double time) {
+        simulationClockLabel.setText(String.valueOf((int) time));
+    }
 
     //CASHIER RECTANGLE CREATION SECTION
     private void createCashiers(int numberOfCashiers) {
