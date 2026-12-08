@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="900.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.SettingsController">
+
+    <VBox alignment="CENTER" spacing="18.0"
+          prefWidth="500.0"
+          AnchorPane.topAnchor="40.0"
+          AnchorPane.leftAnchor="200.0">
+
+        <children>
+            <Label text="SUPERMARKET SIMULATION">
+                <font>
+                    <Font name="System Bold" size="26.0"/>
+                </font>
+            </Label>
+
+            <Label text="Simulation Settings">
+                <font>
+                    <Font size="20.0"/>
+                </font>
+            </Label>
+            <Label text="Simulation Duration (minutes)"/>
+            <TextField fx:id="durationField"
+                       promptText="Enter simulation duration"
+                       maxWidth="300.0"/>
+            <Label text="Customer Arrival Rate (customers/minute)"/>
+
+            <Slider fx:id="arrivalRateSlider"
+                    min="0.0"
+                    max="20.0"
+                    value="5.0"
+                    showTickLabels="true"
+                    showTickMarks="true"
+                    majorTickUnit="5.0"
+                    maxWidth="300.0"/>
+            <Label text="Number of Cashiers"/>
+
+            <TextField fx:id="cashierCountField"
+                       promptText="Enter number of cashiers"
+                       maxWidth="300.0"/>
+            <Label text="Service Time Distribution"/>
+
+            <ComboBox fx:id="distributionComboBox"
+                      promptText="Select distribution"
+                      maxWidth="300.0"/>
+            <Label text="Average Service Time (minutes)"/>
+
+            <TextField fx:id="averageServiceTimeField"
+                       promptText="Enter average service time"
+                       maxWidth="300.0"/>
+            <Label text="Service Time Variation (minutes)"/>
+
+            <TextField fx:id="serviceTimeVariationField"
+                       promptText="Enter service time variation"
+                       maxWidth="300.0"/>
+
+            <Button fx:id="startButton"
+                    text="Start Simulation"
+                    onAction="#startSimulation"
+                    prefWidth="200.0"
+                    prefHeight="40.0"/>
+        </children>
+    </VBox>
+
+</AnchorPane>
