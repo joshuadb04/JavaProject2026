@@ -11,7 +11,10 @@ public abstract class Engine extends Thread {
     protected EventList eventList;
     protected ServicePoint[] servicePoints;
     protected IControllerMtoV controller;
+
     private volatile double speed = 1.0;
+    private volatile boolean paused = false;
+    private volatile boolean stopped = false;
 
     public Engine(IControllerMtoV controller) {
         this.controller = controller;
@@ -31,11 +34,45 @@ public abstract class Engine extends Thread {
         return delay;
     }
 
+    public void setSpeed(double speed) {
+        if (speed <= 0) {
+            throw new IllegalArgumentException("Speed must be positive.");
+        }
+        this.speed = speed;
+    }
+
+    public void pauseEngine() {
+        paused = true;
+    }
+
+    public void resumeEngine() {
+        paused = false;
+    }
+
+    private void waitIfPaused() {
+        while (paused) {
+            try {
+                Thread.sleep(50);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
+    }
+
+    public void stopEngine() {
+        stopped = true;
+        paused = false;
+        interrupt();
+    }
+
     @Override
     public void run() {
         initialization();
 
-        while (simulate()) {
+        while (simulate() && !stopped) {
+
+            waitIfPaused();
 
             Event nextEvent = eventList.peekNextEvent();
 
@@ -48,13 +85,21 @@ public abstract class Engine extends Thread {
 
             delay(timeDifference);
 
+            if (stopped) {
+                break;
+            }
+
+            waitIfPaused();
+
             clock.setTime(nextEvent.getEventTime());
 
             runBEvents();
             tryCEvents();
         }
 
-        results();
+        if (!stopped) {
+            results();
+        }
     }
 
     private void runBEvents() {
@@ -85,21 +130,23 @@ public abstract class Engine extends Thread {
     }
 
     private void delay(double simulationInterval) {
-        long realMilliseconds =
-                (long) (simulationInterval * 1000 / speed);
+        double remainingTime = simulationInterval;
 
-        try {
-            Thread.sleep(realMilliseconds);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-    }
+        while (remainingTime > 0) {
+            waitIfPaused();
 
-    public void setSpeed(double speed) {
-        if (speed <= 0) {
-            throw new IllegalArgumentException("Speed must be positive.");
+            long sleepTime = (long) Math.min(remainingTime * 1000 / speed, 50);
+            long actualSleepTime = Math.max(sleepTime, 1);
+
+            try {
+                Thread.sleep(actualSleepTime);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+
+            remainingTime -= actualSleepTime * speed / 1000.0;
         }
-        this.speed = speed;
     }
 
     protected abstract void initialization();

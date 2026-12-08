@@ -3,12 +3,15 @@ package model;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Queue;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ServicePoint {
     private String name;
     private int numberOfCashiers;
     private Queue<Customer> queue = new LinkedList<>();
     private ArrayList<Customer> customersInService = new ArrayList<>();
+    private Map<Customer, Integer> assignCashier = new HashMap<>();
 
 
     public ServicePoint(String name, int numberOfCashiers) {
@@ -45,6 +48,10 @@ public class ServicePoint {
         return queue.size();
     }
 
+    public int getCashierIndex(Customer customer) {
+        return assignCashier.get(customer);
+    }
+
     public boolean queueIsEmpty() {
         return queue.isEmpty();
     }
@@ -58,15 +65,21 @@ public class ServicePoint {
     }
 
     public Customer startService() {
-        if (queueIsEmpty()) {
-            return null;
-        }
-        if (!hasFreeCashiers()) {
+        if (queueIsEmpty() || !hasFreeCashiers()) {
             return null;
         }
 
         Customer customer = removeFromQueue();
+
+        int cashierIndex = 0;
+
+        while (assignCashier.containsValue(cashierIndex)) {
+            cashierIndex++;
+        }
+
+        assignCashier.put(customer, cashierIndex);
         customersInService.add(customer);
+
         return customer;
     }
 
@@ -75,6 +88,7 @@ public class ServicePoint {
     }
 
     public boolean endService(Customer customer) {
+        assignCashier.remove(customer);
         return customersInService.remove(customer);
     }
 }

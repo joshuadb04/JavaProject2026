@@ -1,71 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="650.0" prefWidth="900.0"
-            xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controller.SettingsController">
+<AnchorPane prefHeight="495.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.SettingsHandler">
 
-    <VBox alignment="CENTER" spacing="18.0"
-          prefWidth="500.0"
-          AnchorPane.topAnchor="40.0"
-          AnchorPane.leftAnchor="200.0">
+    <VBox alignment="CENTER" prefWidth="500.0" spacing="18.0" AnchorPane.leftAnchor="200.0" AnchorPane.topAnchor="40.0">
 
         <children>
             <Label text="SUPERMARKET SIMULATION">
                 <font>
-                    <Font name="System Bold" size="26.0"/>
+                    <Font name="System Bold" size="26.0" />
                 </font>
             </Label>
 
             <Label text="Simulation Settings">
                 <font>
-                    <Font size="20.0"/>
+                    <Font size="20.0" />
                 </font>
             </Label>
-            <Label text="Simulation Duration (minutes)"/>
-            <TextField fx:id="durationField"
-                       promptText="Enter simulation duration"
-                       maxWidth="300.0"/>
-            <Label text="Customer Arrival Rate (customers/minute)"/>
+            <Label text="Simulation Duration (sec)" />
+            <TextField fx:id="durationInput" maxWidth="300.0" promptText="Enter simulation duration" />
+            <Label text="Customer Arrival Rate (customers/sec)" />
 
-            <Slider fx:id="arrivalRateSlider"
-                    min="0.0"
-                    max="20.0"
-                    value="5.0"
-                    showTickLabels="true"
-                    showTickMarks="true"
-                    majorTickUnit="5.0"
-                    maxWidth="300.0"/>
-            <Label text="Number of Cashiers"/>
+            <Slider fx:id="arrivalRateSlider" majorTickUnit="1.0" max="5.0" maxWidth="300.0" min="1.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="1.0" />
+            <Label text="Number of Cashiers" />
 
-            <TextField fx:id="cashierCountField"
-                       promptText="Enter number of cashiers"
-                       maxWidth="300.0"/>
-            <Label text="Service Time Distribution"/>
+            <TextField fx:id="cashierInput" maxWidth="300.0" promptText="Enter number of cashiers" />
 
-            <ComboBox fx:id="distributionComboBox"
-                      promptText="Select distribution"
-                      maxWidth="300.0"/>
-            <Label text="Average Service Time (minutes)"/>
-
-            <TextField fx:id="averageServiceTimeField"
-                       promptText="Enter average service time"
-                       maxWidth="300.0"/>
-            <Label text="Service Time Variation (minutes)"/>
-
-            <TextField fx:id="serviceTimeVariationField"
-                       promptText="Enter service time variation"
-                       maxWidth="300.0"/>
-
-            <Button fx:id="startButton"
-                    text="Start Simulation"
-                    onAction="#startSimulation"
-                    prefWidth="200.0"
-                    prefHeight="40.0"/>
+            <Button fx:id="startButton" onAction="#handleStart" prefHeight="40.0" prefWidth="200.0" text="Start Simulation" />
         </children>
     </VBox>
 

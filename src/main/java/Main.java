@@ -1,9 +1,8 @@
-import controller.Controller;
+import view.SimulationApplication;
 
 public class Main {
 
     public static void main(String[] args) {
-        Controller controller = new Controller();
-        controller.startSimulation();
+        SimulationApplication.launch(SimulationApplication.class, args);
     }
 }

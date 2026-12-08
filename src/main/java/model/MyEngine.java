@@ -21,6 +21,10 @@ public class MyEngine extends Engine {
     private int totalDepartures = 0;
     private double totalTimeInShop = 0;
 
+    private int produceCustomers = 0;
+    private int bakeryCustomers = 0;
+    private int deliCustomers = 0;
+
     public MyEngine(IControllerMtoV controller,
                     double simulationTime,
                     double arrivalRate,
@@ -60,6 +64,8 @@ public class MyEngine extends Engine {
         checkoutTime = new Normal(2, 0.25);
 
         arrivalProcess.generateArrival(clock.getTime(), eventList);
+
+        System.out.println("ENGINE INITIALIZATION COMPLETE");
     }
 
     @Override
@@ -114,6 +120,22 @@ public class MyEngine extends Engine {
                 break;
         }
 
+        // Remember the customer's department.
+        customer.setDepartment(departmentName);
+
+        // Increase the customer count in that department.
+        switch (departmentName) {
+            case "Produce":
+                produceCustomers++;
+                break;
+            case "Bakery":
+                bakeryCustomers++;
+                break;
+            case "Deli":
+                deliCustomers++;
+                break;
+        }
+
         // Generate the customer's shopping duration.
         double shoppingDuration = generatePositiveTime(distribution);
 
@@ -136,15 +158,29 @@ public class MyEngine extends Engine {
         // Schedule the next arrival.
         arrivalProcess.generateArrival(clock.getTime(), eventList);
 
-        controller.visualiseCustomer();
+        controller.animateCustomerArrival(departmentName);
+
+        sendSimulationUpdate();
     }
 
     private void handleEndService(Event event) {
 
         Customer customer = event.getCustomer();
 
-        // No ServicePoint means the customer finished shopping.
+        // Customer finished shopping.
         if (event.getServicePoint() == null) {
+
+            switch (customer.getDepartment()) {
+                case "Produce":
+                    produceCustomers--;
+                    break;
+                case "Bakery":
+                    bakeryCustomers--;
+                    break;
+                case "Deli":
+                    deliCustomers--;
+                    break;
+            }
 
             System.out.println(
                     "Time: " + clock.getTime()
@@ -153,10 +189,11 @@ public class MyEngine extends Engine {
             );
 
             checkout.addToQueue(customer);
+            controller.animateCustomerToQueue(customer.getDepartment());
 
         } else {
 
-            // The customer finished checkout.
+            // Customer finished checkout.
             checkout.endService(customer);
 
             eventList.addEvent(new Event(
@@ -166,6 +203,8 @@ public class MyEngine extends Engine {
                     checkout
             ));
         }
+
+        sendSimulationUpdate();
     }
 
     @Override
@@ -185,12 +224,16 @@ public class MyEngine extends Engine {
                 customer,
                 point
         ));
+        int cashierIndex = point.getCashierIndex(customer);
+        controller.animateCustomerToCashier(cashierIndex);
 
         System.out.println(
                 "Time: " + clock.getTime()
                         + " | Customer " + customer.getId()
                         + " started checkout"
         );
+
+        sendSimulationUpdate();
     }
 
     private double generatePositiveTime(Normal distribution) {
@@ -209,6 +252,7 @@ public class MyEngine extends Engine {
         Customer customer = event.getCustomer();
 
         customer.setDepartureTime(clock.getTime());
+        controller.animateCustomerToExit();
 
         totalDepartures++;
         totalTimeInShop += customer.getTimeInShop();
@@ -218,6 +262,8 @@ public class MyEngine extends Engine {
                         + " | Customer " + customer.getId()
                         + " left the supermarket"
         );
+
+        sendSimulationUpdate();
     }
 
     @Override
@@ -245,5 +291,24 @@ public class MyEngine extends Engine {
         System.out.println("===============================\n");
 
         controller.showEndTime(clock.getTime());
+    }
+
+    private void sendSimulationUpdate() {
+        double averageTime = totalDepartures > 0
+                ? totalTimeInShop / totalDepartures
+                : 0;
+
+        controller.updateSimulation(
+                clock.getTime(),
+                produceCustomers,
+                bakeryCustomers,
+                deliCustomers,
+                checkout.getQueueLength(),
+                checkout.servingCashiers(),
+                totalArrivals,
+                totalDepartures,
+                totalArrivals - totalDepartures,
+                averageTime
+        );
     }
 }

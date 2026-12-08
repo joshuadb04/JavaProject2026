@@ -10,9 +10,7 @@ public interface IControllerVtoM {
 
     void resetSimulation();
 
-    void increaseSpeed();
-
-    void decreaseSpeed();
+    void updateSimulationSpeed(double speed);
 
     void updateArrivalRate(double arrivalRate);
 }

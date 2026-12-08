@@ -6,154 +6,60 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="750.0" prefWidth="1200.0"
-            xmlns="http://javafx.com/javafx/20.0.1"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controller.Controller">
-
+<AnchorPane prefHeight="750.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.SimulatorHanlder">
    <children>
-      <BorderPane prefHeight="750.0" prefWidth="1200.0"
-                  AnchorPane.topAnchor="0.0"
-                  AnchorPane.bottomAnchor="0.0"
-                  AnchorPane.leftAnchor="0.0"
-                  AnchorPane.rightAnchor="0.0">
-
+      <BorderPane prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <center>
-            <Pane fx:id="supermarketPane"
-                  prefHeight="750.0" prefWidth="1200.0">
-
+            <Pane fx:id="supermarketPane" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                <children>
-
-                  <!--supermarket title-->
-                  <Label layoutX="250.0" layoutY="20.0"
-                         text="SUPERMARKET LAYOUT">
+                  <Label layoutX="496.0" layoutY="23.0" text="SUPERMARKET LAYOUT">
                      <font>
                         <Font size="20.0"/>
                      </font>
                   </Label>
-
-                  <!--shelves-->
-                  <Rectangle fill="DODGERBLUE" height="60.0"
-                             layoutX="96.0" layoutY="100.0"
-                             width="100.0" stroke="BLACK"/>
-
-                  <Label layoutX="93.0" layoutY="165.0" text="PRODUCE"/>
-
-                  <Rectangle fill="DODGERBLUE" height="60.0"
-                             layoutX="220.0" layoutY="100.0"
-                             width="100.0" stroke="BLACK"/>
-
-                  <Label layoutX="220.0" layoutY="165.0" text="DELI"/>
-
-                  <Rectangle fill="DODGERBLUE" height="60.0"
-                             layoutX="346.0" layoutY="100.0"
-                             width="100.0" stroke="BLACK"/>
-
-                  <Label layoutX="344.0" layoutY="165.0" text="BAKERY"/>
-
-                  <!-- Checkout -->
-                  <Label layoutX="290.0" layoutY="245.0"
-                         text="CHECKOUT"/>
-
-                  <Rectangle fill="DODGERBLUE" height="35.0"
-                             layoutX="290.0" layoutY="270.0"
-                             width="50.0" stroke="BLACK"/>
-
-                  <Pane fx:id="cashierContainer"
-                        layoutX="290.0" layoutY="340.0"
-                        prefWidth="250.0" prefHeight="45.0"/>
-
-                  <Label layoutX="290.0" layoutY="310.0"
-                         text="CASHIERS"/>
-
-                  <!-- Queue -->
-                  <Rectangle fill="DODGERBLUE" height="35.0"
-                             layoutX="430.0" layoutY="270.0"
-                             width="100.0" stroke="BLACK"/>
-
-                  <Label layoutX="430.0" layoutY="310.0"
-                         text="QUEUE 1"/>
-
-                  <!-- Entrance and exit -->
-                  <Rectangle fill="DODGERBLUE" height="50.0"
-                             layoutX="80.0" layoutY="260.0"
-                             width="100.0" stroke="BLACK"/>
-
-                  <Label layoutX="80.0" layoutY="315.0"
-                         text="ENTRANCE"/>
-
-                  <Rectangle fill="DODGERBLUE" height="50.0"
-                             layoutX="650.0" layoutY="260.0"
-                             width="100.0" stroke="BLACK"/>
-
-                  <Label layoutX="650.0" layoutY="315.0"
-                         text="EXIT"/>
-
-                  <!--statistics-->
-                  <Label layoutX="80.0" layoutY="380.0"
-                         text="SIMULATION STATISTICS"/>
-
-                  <Label fx:id="customersServedLabel"
-                         layoutX="80.0" layoutY="415.0"
-                         text="Customers Served: 0"/>
-
-                  <Label fx:id="averageQueueLengthLabel"
-                         layoutX="80.0" layoutY="445.0"
-                         text="Checkout Queue: 0"/>
-
-                  <Label fx:id="averageWaitingTimeLabel"
-                         layoutX="80.0" layoutY="475.0"
-                         text="Average Waiting Time in Shop: 0 min"/>
-
-                  <!--simulation controls-->
-                  <Button fx:id="pauseButton"
-                          layoutX="80.0" layoutY="530.0"
-                          prefWidth="90.0"
-                          text="Pause"
-                          onAction="#handlePause"/>
-
-                  <Button fx:id="resumeButton"
-                          layoutX="190.0" layoutY="530.0"
-                          prefWidth="90.0"
-                          text="Resume"
-                          onAction="#handleResume"/>
-
-                  <Button fx:id="resetButton"
-                          layoutX="300.0" layoutY="530.0"
-                          prefWidth="90.0"
-                          text="Reset"
-                          onAction="#handleReset"/>
-
-                  <!--simulation speed-->
-                  <Label layoutX="500.0" layoutY="380.0"
-                         text="Simulation Speed"/>
-
-                  <Slider fx:id="speedSlider"
-                          layoutX="500.0" layoutY="410.0"
-                          min="0.5" max="3.0"
-                          prefWidth="180.0" value="1.0"
-                          showTickLabels="true"
-                          showTickMarks="true"/>
-
-                  <!--customer arrival rate-->
-                  <Label layoutX="500.0" layoutY="455.0"
-                         text="Customer Arrival Rate"/>
-
-                  <Slider fx:id="arrivalRateSlider"
-                          layoutX="500.0" layoutY="477.0"
-                          min="0.1" max="20.0"
-                          prefWidth="180.0" value="5.0"
-                          showTickLabels="true"
-                          showTickMarks="true"/>
-
-                  <Label fx:id="customersInsideLabel"
-                         layoutX="500.0" layoutY="530.0"
-                         text="Customers Inside: 0"/>
-
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="60.0" layoutX="421.0" layoutY="181.0" stroke="BLACK" strokeType="INSIDE" width="100.0" />
+                  <Label layoutX="444.0" layoutY="203.0" text="PRODUCE" textFill="WHITE" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="60.0" layoutX="551.0" layoutY="181.0" stroke="BLACK" strokeType="INSIDE" width="100.0" />
+                  <Label layoutX="579.0" layoutY="203.0" text="BAKERY" textFill="WHITE" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="60.0" layoutX="681.0" layoutY="181.0" stroke="BLACK" strokeType="INSIDE" width="100.0" />
+                  <Label layoutX="719.0" layoutY="203.0" text="DELI" textFill="WHITE" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="35.0" layoutX="551.0" layoutY="300.0" stroke="BLACK" strokeType="INSIDE" width="100.0" />
+                  <Label layoutX="581.0" layoutY="309.0" text="QUEUE" textFill="WHITE" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="50.0" layoutX="551.0" layoutY="80.0" stroke="BLACK" strokeType="INSIDE" width="100.0" />
+                  <Label layoutX="571.0" layoutY="97.0" text="ENTRANCE" textFill="WHITE" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="50.0" layoutX="551.0" layoutY="462.0" stroke="BLACK" strokeType="INSIDE" width="100.0" />
+                  <Label layoutX="590.0" layoutY="479.0" text="EXIT" textFill="WHITE" />
+                  <Label layoutX="218.0" layoutY="530.0" text="SIMULATION STATISTICS">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Label>
+                  <Label fx:id="customersDepartedLabel" layoutX="334.0" layoutY="576.0" text="0" />
+                  <Label fx:id="averageTimeLabel" layoutX="368.0" layoutY="599.0" text="0" />
+                  <Button fx:id="pauseButton" layoutX="415.0" layoutY="702.0" mnemonicParsing="false" onAction="#handlePause" prefWidth="90.0" text="Pause" />
+                  <Button fx:id="resumeButton" layoutX="525.0" layoutY="702.0" mnemonicParsing="false" onAction="#handleResume" prefWidth="90.0" text="Resume" />
+                  <Button fx:id="resetButton" layoutX="635.0" layoutY="702.0" mnemonicParsing="false" onAction="#handleReset" prefWidth="90.0" text="Reset" />
+                  <Label layoutX="639.0" layoutY="551.0" text="Simulation Speed" />
+                  <Slider fx:id="simulationSpeedSlider" layoutX="642.0" layoutY="579.0" majorTickUnit="0.5" max="3.0" min="0.5" minorTickCount="0" onMouseReleased="#handleSpeedChange" prefWidth="180.0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="1.0" />
+                  <Label fx:id="customersInsideLabel" layoutX="339.0" layoutY="626.0" text="0" />
+                  <Label fx:id="customersWaitingLabel" layoutX="394.0" layoutY="650.0" text="0" />
+                  <Label fx:id="customersCheckingOutLabel" layoutX="362.0" layoutY="673.0" text="0" />
+                  <Label fx:id="customersArrivedLabel" layoutX="325.0" layoutY="551.0" text="0" />
+                  <Label fx:id="produceCountLabel" layoutX="421.0" layoutY="157.0" text="0" />
+                  <Label fx:id="bakeryCountLabel" layoutX="551.0" layoutY="157.0" text="0" />
+                  <Label fx:id="deliCountLabel" layoutX="681.0" layoutY="157.0" text="0" />
+                  <Label fx:id="queueCountLabel" layoutX="551.0" layoutY="277.0" text="0" />
+                  <Pane fx:id="cashierContainer" layoutX="184.0" layoutY="374.0" prefHeight="60.0" prefWidth="832.0" />
+                  <Label fx:id="cashierCountLabel" layoutX="596.0" layoutY="348.0" text="0" />
+                  <Label layoutX="218.0" layoutY="551.0" text="Customers Arrived:" />
+                  <Label layoutX="218.0" layoutY="575.0" text="Customers Departed:" />
+                  <Label layoutX="218.0" layoutY="598.0" text="Average Time in Shop (sec):" />
+                  <Label layoutX="218.0" layoutY="625.0" text="Customers Still Inside:" />
+                  <Label layoutX="218.0" layoutY="649.0" text="Customers Waiting At Checkout:" />
+                  <Label layoutX="218.0" layoutY="673.0" text="Customers Checking Out:" />
+                  <Label layoutX="574.0" layoutY="415.0" text="CASHIERS" />
                </children>
             </Pane>
          </center>
