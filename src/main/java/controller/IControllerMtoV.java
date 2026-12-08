@@ -10,6 +10,12 @@ public interface IControllerMtoV {
 
     void animateCustomerArrival(String department);
 
+    void animateCustomerToQueue(String department);
+
+    void animateCustomerToCashier(int cashierIndex);
+
+    void animateCustomerToExit();
+
     void updateSimulation(
             double time,
             int produce,

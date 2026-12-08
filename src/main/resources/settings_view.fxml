@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="495.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.SettingsHandler">
+
+    <VBox alignment="CENTER" prefWidth="500.0" spacing="18.0" AnchorPane.leftAnchor="200.0" AnchorPane.topAnchor="40.0">
+
+        <children>
+            <Label text="SUPERMARKET SIMULATION">
+                <font>
+                    <Font name="System Bold" size="26.0" />
+                </font>
+            </Label>
+
+            <Label text="Simulation Settings">
+                <font>
+                    <Font size="20.0" />
+                </font>
+            </Label>
+            <Label text="Simulation Duration (sec)" />
+            <TextField fx:id="durationInput" maxWidth="300.0" promptText="Enter simulation duration" />
+            <Label text="Customer Arrival Rate (customers/sec)" />
+
+            <Slider fx:id="arrivalRateSlider" majorTickUnit="1.0" max="5.0" maxWidth="300.0" min="1.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="1.0" />
+            <Label text="Number of Cashiers" />
+
+            <TextField fx:id="cashierInput" maxWidth="300.0" promptText="Enter number of cashiers" />
+
+            <Button fx:id="startButton" onAction="#handleStart" prefHeight="40.0" prefWidth="200.0" text="Start Simulation" />
+        </children>
+    </VBox>
+
+</AnchorPane>

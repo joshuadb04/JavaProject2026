@@ -189,6 +189,7 @@ public class MyEngine extends Engine {
             );
 
             checkout.addToQueue(customer);
+            controller.animateCustomerToQueue(customer.getDepartment());
 
         } else {
 
@@ -223,6 +224,8 @@ public class MyEngine extends Engine {
                 customer,
                 point
         ));
+        int cashierIndex = point.getCashierIndex(customer);
+        controller.animateCustomerToCashier(cashierIndex);
 
         System.out.println(
                 "Time: " + clock.getTime()
@@ -249,6 +252,7 @@ public class MyEngine extends Engine {
         Customer customer = event.getCustomer();
 
         customer.setDepartureTime(clock.getTime());
+        controller.animateCustomerToExit();
 
         totalDepartures++;
         totalTimeInShop += customer.getTimeInShop();

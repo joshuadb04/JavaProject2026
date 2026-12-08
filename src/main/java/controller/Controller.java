@@ -4,18 +4,18 @@ import model.MyEngine;
 import model.SettingsFile;
 import java.io.IOException;
 import javafx.application.Platform;
-import view.SimulationViewController;
+import view.SimulatorHanlder;
 
 
 public class Controller implements IControllerVtoM, IControllerMtoV {
 
     private MyEngine engine;
-    private SimulationViewController view;
+    private SimulatorHanlder view;
 
     public Controller() {
     }
 
-    public void setView(SimulationViewController view) {
+    public void setView(SimulatorHanlder view) {
         this.view = view;
     }
 
@@ -23,6 +23,30 @@ public class Controller implements IControllerVtoM, IControllerMtoV {
     public void animateCustomerArrival(String department) {
         if (view != null) {
             Platform.runLater(() -> view.animateCustomerFromEntrance(department));
+        }
+    }
+
+    @Override
+    public void animateCustomerToQueue(String department) {
+        if (view != null) {
+            Platform.runLater(() -> view.animateCustomerToQueue(department)
+            );
+        }
+    }
+
+    @Override
+    public void animateCustomerToCashier(int cashierIndex) {
+        if (view != null) {
+            Platform.runLater(() -> view.animateCustomerToCashier(cashierIndex)
+            );
+        }
+    }
+
+    @Override
+    public void animateCustomerToExit() {
+        if (view != null) {
+            Platform.runLater(() -> view.animateCustomerToExit()
+            );
         }
     }
 

@@ -1,9 +1,9 @@
 package view;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 
@@ -11,17 +11,12 @@ import javafx.scene.shape.Circle;
 import javafx.animation.TranslateTransition;
 import javafx.util.Duration;
 
-import model.SettingsFile;
 import controller.Controller;
+import model.SettingsFile;
 
 import java.io.IOException;
 
-
-public class SimulationViewController {
-
-    @FXML private TextField cashierInput;
-    @FXML private TextField durationInput;
-    @FXML private Slider arrivalRateSlider;
+public class SimulatorHanlder {
     @FXML private Slider simulationSpeedSlider;
 
     @FXML private Pane cashierContainer;
@@ -42,7 +37,7 @@ public class SimulationViewController {
 
     private Circle customerDot;
 
-    private Controller controller = new Controller();
+    private static final Controller controller = new Controller();
 
     //CASHIER RECTANGLE CREATION SECTION
     private void createCashiers(int numberOfCashiers) {
@@ -75,8 +70,8 @@ public class SimulationViewController {
         Circle dot = new Circle(5, javafx.scene.paint.Color.RED);
 
         // Starting position: below the Entrance.
-        dot.setLayoutX(461);
-        dot.setLayoutY(130);
+        dot.setLayoutX(601);
+        dot.setLayoutY(140);
 
         // Add at index 0 so the dot appears BEHIND the rectangles.
         supermarketPane.getChildren().add(0, dot);
@@ -85,15 +80,15 @@ public class SimulationViewController {
 
         switch (department) {
             case "Produce":
-                destinationX = 331;
+                destinationX = 471;
                 break;
 
             case "Bakery":
-                destinationX = 461;
+                destinationX = 601;
                 break;
 
             case "Deli":
-                destinationX = 591;
+                destinationX = 731;
                 break;
 
             default:
@@ -104,8 +99,49 @@ public class SimulationViewController {
         TranslateTransition animation =
                 new TranslateTransition(Duration.seconds(1), dot);
 
-        animation.setToX(destinationX - 461);
-        animation.setToY(79);
+        animation.setToX(destinationX - 601);
+        animation.setToY(71);
+
+        animation.setOnFinished(event ->
+                supermarketPane.getChildren().remove(dot)
+        );
+
+        animation.play();
+
+    }
+
+    public void animateCustomerToQueue(String department) {
+
+        Circle dot = new Circle(5, javafx.scene.paint.Color.RED);
+
+        // Starting position: center of the selected department
+        double startX;
+
+        switch (department) {
+            case "Produce":
+                startX = 471;
+                break;
+            case "Bakery":
+                startX = 601;
+                break;
+            case "Deli":
+                startX = 731;
+                break;
+            default:
+                return;
+        }
+
+        dot.setLayoutX(startX);
+        dot.setLayoutY(211);
+
+        supermarketPane.getChildren().add(0, dot);
+
+        TranslateTransition animation =
+                new TranslateTransition(Duration.seconds(1), dot);
+
+        // Destination: center of checkout queue
+        animation.setToX(601 - startX);
+        animation.setToY(317 - 211);
 
         animation.setOnFinished(event ->
                 supermarketPane.getChildren().remove(dot)
@@ -113,6 +149,75 @@ public class SimulationViewController {
 
         animation.play();
     }
+
+    public void animateCustomerToCashier(int cashierIndex) {
+
+        Circle dot = new Circle(5, javafx.scene.paint.Color.RED);
+
+        // Starting position: center of checkout queue
+        double startX = 601;
+        double startY = 317;
+
+        dot.setLayoutX(startX);
+        dot.setLayoutY(startY);
+
+        supermarketPane.getChildren().add(0, dot);
+
+        // Find a cashier position
+        if (cashierContainer.getChildren().isEmpty()) {
+            supermarketPane.getChildren().remove(dot);
+            return;
+        }
+
+        Rectangle cashier = (Rectangle) cashierContainer.getChildren().get(cashierIndex);
+
+        double destinationX = cashierContainer.getLayoutX()
+                + cashier.getLayoutX() + cashier.getWidth() / 2;
+
+        double destinationY = cashierContainer.getLayoutY()
+                + cashier.getLayoutY() + cashier.getHeight() / 2;
+
+        TranslateTransition animation =
+                new TranslateTransition(Duration.seconds(1), dot);
+
+        animation.setToX(destinationX - startX);
+        animation.setToY(destinationY - startY);
+
+        animation.setOnFinished(event ->
+                supermarketPane.getChildren().remove(dot)
+        );
+
+        animation.play();
+    }
+
+    public void animateCustomerToExit() {
+
+        Circle dot = new Circle(5, javafx.scene.paint.Color.RED);
+
+        // Starting position: center of cashier area
+        double startX = 601;
+        double startY = 404;
+
+        dot.setLayoutX(startX);
+        dot.setLayoutY(startY);
+
+        supermarketPane.getChildren().add(0, dot);
+
+        TranslateTransition animation =
+                new TranslateTransition(Duration.seconds(1), dot);
+
+        // Destination: center of exit
+        animation.setToX(601 - startX);
+        animation.setToY(487 - startY);
+
+        animation.setOnFinished(event ->
+                supermarketPane.getChildren().remove(dot)
+        );
+
+        animation.play();
+    }
+
+
 
     // SIMULATION UPDATE SECTION
     public void updateSimulation(
@@ -151,35 +256,14 @@ public class SimulationViewController {
         try {
             double[] settings = SettingsFile.loadSettings();
 
-            durationInput.setText(String.valueOf(settings[0]));
-            arrivalRateSlider.setValue(settings[1]);
-            cashierInput.setText(String.valueOf((int) settings[2]));
+            Platform.runLater(() -> {
+                createCashiers((int) settings[2]);
+                controller.startSimulation();
+            });
 
         } catch (IOException e) {
             System.out.println("Could not load saved settings: " + e.getMessage());
         }
-    }
-
-    @FXML
-    private void handleStart() {
-        try {
-            double duration = Double.parseDouble(durationInput.getText());
-            double arrivalRate = arrivalRateSlider.getValue();
-            int cashiers = Integer.parseInt(cashierInput.getText());
-
-            createCashiers(cashiers);
-
-            SettingsFile.saveSettings(duration, arrivalRate, cashiers);
-
-            controller.startSimulation();
-
-        } catch (NumberFormatException e) {
-            System.out.println("Please enter valid settings.");
-        } catch (IOException e) {
-            System.out.println("Could not save settings: " + e.getMessage());
-        }
-
-        System.out.println("START BUTTON CLICKED");
     }
 
     @FXML
@@ -209,6 +293,8 @@ public class SimulationViewController {
         queueCountLabel.setText("0");
         cashierCountLabel.setText("0");
         cashierContainer.getChildren().clear();
+
+        SimulationApplication.showSettingsScene();
     }
 
     @FXML
