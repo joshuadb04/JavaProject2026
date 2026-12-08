@@ -2,25 +2,18 @@ package model;
 
 import controller.IControllerMtoV;
 import eduni.distributions.Normal;
-import eduni.distributions.Negexp;
-import eduni.distributions.Uniform;
-import eduni.distributions.ContinuousGenerator;
 
 public class MyEngine extends Engine {
 
     private double arrivalRate;
     private int checkoutCashiers;
 
-    private String distributionType;
-    private double averageServiceTime;
-    private double serviceTimeVariation;
-
     private ArrivalProcess arrivalProcess;
 
-    private ContinuousGenerator produceTime;
-    private ContinuousGenerator bakeryTime;
-    private ContinuousGenerator deliTime;
-    private ContinuousGenerator checkoutTime;
+    private Normal produceTime;
+    private Normal bakeryTime;
+    private Normal deliTime;
+    private Normal checkoutTime;
 
     private ServicePoint checkout;
 
@@ -28,17 +21,10 @@ public class MyEngine extends Engine {
     private int totalDepartures = 0;
     private double totalTimeInShop = 0;
 
-    private int produceCustomers = 0;
-    private int bakeryCustomers = 0;
-    private int deliCustomers = 0;
-
     public MyEngine(IControllerMtoV controller,
                     double simulationTime,
                     double arrivalRate,
-                    int checkoutCashiers,
-                    String distributionType,
-                    double averageServiceTime,
-                    double serviceTimeVariation) {
+                    int checkoutCashiers) {
 
         super(controller);
 
@@ -48,10 +34,6 @@ public class MyEngine extends Engine {
 
         this.arrivalRate = arrivalRate;
         this.checkoutCashiers = checkoutCashiers;
-
-        this.distributionType = distributionType;
-        this.averageServiceTime = averageServiceTime;
-        this.serviceTimeVariation = serviceTimeVariation;
 
         setSimulationTime(simulationTime);
     }
@@ -72,14 +54,12 @@ public class MyEngine extends Engine {
         );
 
         // Shopping and checkout time distributions.
-        produceTime = createDistribution();
-        bakeryTime = createDistribution();
-        deliTime = createDistribution();
-        checkoutTime = createDistribution();
+        produceTime = new Normal(4, 1);
+        bakeryTime = new Normal(3, 1);
+        deliTime = new Normal(5, 1);
+        checkoutTime = new Normal(2, 0.25);
 
         arrivalProcess.generateArrival(clock.getTime(), eventList);
-
-        System.out.println("ENGINE INITIALIZATION COMPLETE");
     }
 
     @Override
@@ -114,7 +94,7 @@ public class MyEngine extends Engine {
         // Randomly select a department.
         int department = (int) (Math.random() * 3);
 
-        ContinuousGenerator distribution;
+        Normal distribution;
         String departmentName;
 
         switch (department) {
@@ -131,22 +111,6 @@ public class MyEngine extends Engine {
             default:
                 distribution = deliTime;
                 departmentName = "Deli";
-                break;
-        }
-
-        // Remember the customer's department.
-        customer.setDepartment(departmentName);
-
-        // Increase the customer count in that department.
-        switch (departmentName) {
-            case "Produce":
-                produceCustomers++;
-                break;
-            case "Bakery":
-                bakeryCustomers++;
-                break;
-            case "Deli":
-                deliCustomers++;
                 break;
         }
 
@@ -172,29 +136,15 @@ public class MyEngine extends Engine {
         // Schedule the next arrival.
         arrivalProcess.generateArrival(clock.getTime(), eventList);
 
-        controller.animateCustomerArrival(departmentName);
-
-        sendSimulationUpdate();
+        controller.visualiseCustomer();
     }
 
     private void handleEndService(Event event) {
 
         Customer customer = event.getCustomer();
 
-        // Customer finished shopping.
+        // No ServicePoint means the customer finished shopping.
         if (event.getServicePoint() == null) {
-
-            switch (customer.getDepartment()) {
-                case "Produce":
-                    produceCustomers--;
-                    break;
-                case "Bakery":
-                    bakeryCustomers--;
-                    break;
-                case "Deli":
-                    deliCustomers--;
-                    break;
-            }
 
             System.out.println(
                     "Time: " + clock.getTime()
@@ -206,7 +156,7 @@ public class MyEngine extends Engine {
 
         } else {
 
-            // Customer finished checkout.
+            // The customer finished checkout.
             checkout.endService(customer);
 
             eventList.addEvent(new Event(
@@ -216,8 +166,6 @@ public class MyEngine extends Engine {
                     checkout
             ));
         }
-
-        sendSimulationUpdate();
     }
 
     @Override
@@ -243,41 +191,9 @@ public class MyEngine extends Engine {
                         + " | Customer " + customer.getId()
                         + " started checkout"
         );
-
-        sendSimulationUpdate();
     }
 
-    private ContinuousGenerator createDistribution() {
-
-        switch (distributionType) {
-
-            case "Normal":
-                return new Normal(
-                        averageServiceTime,
-                        serviceTimeVariation * serviceTimeVariation
-                );
-
-            case "Exponential":
-                return new Negexp(averageServiceTime);
-
-            case "Uniform":
-                double minimum = Math.max(0.01,
-                        averageServiceTime - serviceTimeVariation);
-
-                double maximum = averageServiceTime + serviceTimeVariation;
-
-                if (maximum <= minimum) {
-                    maximum = minimum + 0.01;
-                }
-
-                return new Uniform(minimum, maximum);
-
-            default:
-                throw new IllegalArgumentException("Unknown distribution type.");
-        }
-    }
-
-    private double generatePositiveTime(ContinuousGenerator distribution) {
+    private double generatePositiveTime(Normal distribution) {
 
         double duration;
 
@@ -302,14 +218,12 @@ public class MyEngine extends Engine {
                         + " | Customer " + customer.getId()
                         + " left the supermarket"
         );
-
-        sendSimulationUpdate();
     }
 
     @Override
     protected void results() {
 
-        System.out.println("\n== SUPERMARKET RESULTS ==");
+        System.out.println("\n===== SUPERMARKET RESULTS =====");
 
         System.out.println("Simulation time: " + clock.getTime());
         System.out.println("Customers arrived: " + totalArrivals);
@@ -331,36 +245,5 @@ public class MyEngine extends Engine {
         System.out.println("===============================\n");
 
         controller.showEndTime(clock.getTime());
-    }
-
-    private void sendSimulationUpdate() {
-        double averageTime = totalDepartures > 0
-                ? totalTimeInShop / totalDepartures
-                : 0;
-
-        controller.updateSimulation(
-                clock.getTime(),
-                produceCustomers,
-                bakeryCustomers,
-                deliCustomers,
-                checkout.getQueueLength(),
-                checkout.servingCashiers(),
-                totalArrivals,
-                totalDepartures,
-                totalArrivals - totalDepartures,
-                averageTime
-        );
-    }
-    public void setArrivalRate(double arrivalRate) {
-
-        if (arrivalRate <= 0) {
-            throw new IllegalArgumentException("Arrival rate must be greater than zero.");
-        }
-
-        this.arrivalRate = arrivalRate;
-
-        if (arrivalProcess != null) {
-            arrivalProcess.setAverageInterval(1.0 / arrivalRate);
-        }
     }
 }
