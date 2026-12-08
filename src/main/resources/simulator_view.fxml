@@ -17,7 +17,7 @@
                <children>
                   <Label layoutX="496.0" layoutY="23.0" text="SUPERMARKET LAYOUT">
                      <font>
-                        <Font size="20.0" />
+                        <Font size="20.0"/>
                      </font>
                   </Label>
                   <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="60.0" layoutX="421.0" layoutY="181.0" stroke="BLACK" strokeType="INSIDE" width="100.0" />
