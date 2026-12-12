@@ -1,12 +1,28 @@
 package model;
 
+/**
+ * Defines the operations for managing simulation events.
+ */
 public interface EventManager {
 
-    public void addEvent(Event event);
+    /**
+     * Adds an event to the event manager.
+     *
+     * @param event the event to add
+     */
+    void addEvent(Event event);
 
-    public Event getNextEvent();
+    /**
+     * Retrieves and removes the next event.
+     *
+     * @return the next event
+     */
+    Event getNextEvent();
 
-    public boolean hasEvents();
-
-
+    /**
+     * Checks whether the event manager contains any events.
+     *
+     * @return true if events are available, otherwise false
+     */
+    boolean hasEvents();
 }

@@ -3,28 +3,65 @@ package model;
 import controller.IControllerMtoV;
 import eduni.distributions.Normal;
 
+/**
+ * Implements the supermarket simulation.
+ * Handles customer arrivals, shopping activities, checkout services,
+ * departures, and the collection of simulation statistics.
+ */
 public class MyEngine extends Engine {
 
+    /** The average number of customer arrivals per time unit. */
     private double arrivalRate;
+
+    /** The number of checkout cashiers. */
     private int checkoutCashiers;
 
+    /** Generates customer arrival events. */
     private ArrivalProcess arrivalProcess;
 
+    /** Probability distribution for produce shopping duration. */
     private Normal produceTime;
+
+    /** Probability distribution for bakery shopping duration. */
     private Normal bakeryTime;
+
+    /** Probability distribution for deli shopping duration. */
     private Normal deliTime;
+
+    /** Probability distribution for checkout duration. */
     private Normal checkoutTime;
 
+    /** The checkout service point. */
     private ServicePoint checkout;
 
+    /** Total number of customers who have arrived. */
     private int totalArrivals = 0;
+
+    /** Total number of customers who have departed. */
     private int totalDepartures = 0;
+
+    /** Sum of the time spent in the supermarket by departed customers. */
     private double totalTimeInShop = 0;
 
+    /** Number of customers currently shopping in the produce department. */
     private int produceCustomers = 0;
+
+    /** Number of customers currently shopping in the bakery department. */
     private int bakeryCustomers = 0;
+
+    /** Number of customers currently shopping in the deli department. */
     private int deliCustomers = 0;
 
+    /**
+     * Creates the supermarket simulation with the specified settings.
+     *
+     * @param controller the controller used to communicate with the view
+     * @param simulationTime the maximum simulation duration
+     * @param arrivalRate the average customer arrival rate
+     * @param checkoutCashiers the number of checkout cashiers
+     * @throws IllegalArgumentException if the arrival rate or cashier count
+     *                                  is zero or negative
+     */
     public MyEngine(IControllerMtoV controller,
                     double simulationTime,
                     double arrivalRate,
@@ -42,6 +79,11 @@ public class MyEngine extends Engine {
         setSimulationTime(simulationTime);
     }
 
+    /**
+     * Initializes the simulation clock, checkout service point,
+     * arrival process, and shopping and checkout time distributions.
+     * Also schedules the first customer arrival.
+     */
     @Override
     protected void initialization() {
 
@@ -68,6 +110,11 @@ public class MyEngine extends Engine {
         System.out.println("ENGINE INITIALIZATION COMPLETE");
     }
 
+    /**
+     * Processes an event according to its event type.
+     *
+     * @param event the event to process
+     */
     @Override
     protected void runEvent(Event event) {
 
@@ -90,6 +137,11 @@ public class MyEngine extends Engine {
         }
     }
 
+    /**
+     * Handles a customer arrival.
+     * Creates a customer, randomly selects a shopping department,
+     * schedules the end of shopping, and generates the next arrival.
+     */
     private void handleArrival() {
 
         Customer customer = new Customer(clock.getTime());
@@ -161,6 +213,13 @@ public class MyEngine extends Engine {
         sendSimulationUpdate();
     }
 
+    /**
+     * Handles the end of a customer's shopping or checkout service.
+     * Customers finishing shopping are added to the checkout queue.
+     * Customers finishing checkout are scheduled for departure.
+     *
+     * @param event the event representing the end of service
+     */
     private void handleEndService(Event event) {
 
         Customer customer = event.getCustomer();
@@ -205,6 +264,14 @@ public class MyEngine extends Engine {
         sendSimulationUpdate();
     }
 
+    /**
+     * Starts checkout service for a customer.
+     * Records the service start time, schedules the end of checkout,
+     * and updates the customer animation.
+     *
+     * @param customer the customer starting checkout
+     * @param point the checkout service point
+     */
     @Override
     protected void beginService(Customer customer, ServicePoint point) {
 
@@ -222,6 +289,7 @@ public class MyEngine extends Engine {
                 customer,
                 point
         ));
+
         int cashierIndex = point.getCashierIndex(customer);
         controller.animateCustomerToCashier(cashierIndex);
 
@@ -234,6 +302,13 @@ public class MyEngine extends Engine {
         sendSimulationUpdate();
     }
 
+    /**
+     * Generates a positive duration using the specified normal distribution.
+     * Repeats sampling until a positive value is obtained.
+     *
+     * @param distribution the normal distribution used for sampling
+     * @return a positive sampled duration
+     */
     private double generatePositiveTime(Normal distribution) {
 
         double duration;
@@ -245,6 +320,13 @@ public class MyEngine extends Engine {
         return duration;
     }
 
+    /**
+     * Handles a customer leaving the supermarket.
+     * Records the departure time and updates the total departure count
+     * and time spent in the supermarket.
+     *
+     * @param event the departure event
+     */
     private void handleDeparture(Event event) {
 
         Customer customer = event.getCustomer();
@@ -264,6 +346,10 @@ public class MyEngine extends Engine {
         sendSimulationUpdate();
     }
 
+    /**
+     * Displays the final simulation results, including customer counts,
+     * checkout queue status, and average time spent in the supermarket.
+     */
     @Override
     protected void results() {
 
@@ -291,6 +377,10 @@ public class MyEngine extends Engine {
         controller.showEndTime(clock.getTime());
     }
 
+    /**
+     * Calculates the current average time in the supermarket
+     * and sends updated simulation statistics to the controller.
+     */
     private void sendSimulationUpdate() {
         double averageTime = totalDepartures > 0
                 ? totalTimeInShop / totalDepartures
